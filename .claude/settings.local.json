@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(odoo19_complete)",
+      "Skill(odoo18_complete)",
+      "Skill(odoo17_complete)",
+      "Skill(odoo16_complete)",
+      "WebFetch(domain:docs.google.com)",
+      "Bash(gh auth:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

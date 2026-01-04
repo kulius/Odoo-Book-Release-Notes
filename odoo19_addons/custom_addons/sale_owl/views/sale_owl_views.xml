@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Sale OWL Dashboard Action -->
+        <record id="action_sale_owl_dashboard" model="ir.actions.client">
+            <field name="name">銷售儀表板</field>
+            <field name="tag">sale_owl.dashboard</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Demo Data Action (Server Action) -->
+        <record id="action_create_demo_data" model="ir.actions.server">
+            <field name="name">建立示範數據</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="state">code</field>
+            <field name="code">
+action = model.create_demo_data_for_owl_dashboard()
+            </field>
+        </record>
+
+        <!-- Sale OWL Dashboard List View (用於模型管理) -->
+        <record id="view_sale_owl_dashboard_tree" model="ir.ui.view">
+            <field name="name">sale.owl.dashboard.tree</field>
+            <field name="model">sale.owl.dashboard</field>
+            <field name="arch" type="xml">
+                <list string="Dashboards" sample="1">
+                    <field name="name"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Sale OWL Dashboard Form View -->
+        <record id="view_sale_owl_dashboard_form" model="ir.ui.view">
+            <field name="name">sale.owl.dashboard.form</field>
+            <field name="model">sale.owl.dashboard</field>
+            <field name="arch" type="xml">
+                <form string="Dashboard">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Dashboard Name..."/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="說明" name="description">
+                                <group>
+                                    <div class="alert alert-info" role="alert">
+                                        <h4 class="alert-heading">
+                                            <i class="fa fa-info-circle me-2"/>
+                                            OWL Dashboard 教學
+                                        </h4>
+                                        <p>這個儀表板展示了如何使用 Odoo 19 的 OWL 框架建立互動式儀表板。</p>
+                                        <hr/>
+                                        <p class="mb-0">
+                                            <strong>技術特點：</strong><br/>
+                                            • 使用 OWL Component 和 hooks (useState, onWillStart, onMounted)<br/>
+                                            • 整合 Chart.js 4.4.0 圖表庫<br/>
+                                            • 使用 ORM 服務與後端通信<br/>
+                                            • 響應式設計和現代 UI
+                                        </p>
+                                    </div>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Sale OWL Dashboard Model Action -->
+        <record id="action_sale_owl_dashboard_model" model="ir.actions.act_window">
+            <field name="name">儀表板設定</field>
+            <field name="res_model">sale.owl.dashboard</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    建立第一個儀表板設定
+                </p>
+                <p>
+                    這裡可以管理儀表板的設定。
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
+

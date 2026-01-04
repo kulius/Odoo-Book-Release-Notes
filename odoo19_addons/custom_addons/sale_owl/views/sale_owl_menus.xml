@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Root Menu -->
+        <menuitem id="menu_sale_owl_root"
+                  name="Sale OWL"
+                  sequence="100"
+                  web_icon="sale_owl,static/description/icon.png"/>
+
+        <!-- Dashboard Menu -->
+        <menuitem id="menu_sale_owl_dashboard"
+                  name="儀表板"
+                  parent="menu_sale_owl_root"
+                  action="action_sale_owl_dashboard"
+                  sequence="10"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_sale_owl_config"
+                  name="設定"
+                  parent="menu_sale_owl_root"
+                  sequence="100"/>
+
+        <!-- Dashboard Settings Menu -->
+        <menuitem id="menu_sale_owl_dashboard_settings"
+                  name="儀表板設定"
+                  parent="menu_sale_owl_config"
+                  action="action_sale_owl_dashboard_model"
+                  sequence="10"
+                  groups="sales_team.group_sale_manager"/>
+
+    </data>
+</odoo>
+

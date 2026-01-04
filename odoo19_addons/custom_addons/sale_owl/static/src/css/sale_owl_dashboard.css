@@ -1,0 +1,59 @@
+.o_sale_owl_dashboard {
+    padding: 24px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.o_sale_owl_dashboard .card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.o_sale_owl_dashboard .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.o_sale_owl_dashboard .btn-group .btn.active {
+    background-color: #007bff;
+    color: white;
+}
+
+.o_sale_owl_dashboard h2 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.o_sale_owl_dashboard h3 {
+    color: #2c3e50;
+}
+
+.o_sale_owl_dashboard .card-title {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.o_sale_owl_dashboard .text-muted {
+    font-size: 0.875rem;
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .o_sale_owl_dashboard {
+        padding: 12px;
+    }
+    
+    .o_sale_owl_dashboard h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* 載入動畫 */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.o_sale_owl_dashboard .fa-spinner {
+    animation: spin 1s linear infinite;
+}
+

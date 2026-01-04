@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Sale OWL Dashboard 主模板 -->
+    <t t-name="sale_owl.Dashboard">
+        <div class="o_sale_owl_dashboard">
+            <!-- 載入中狀態 -->
+            <div t-if="state.loading" class="d-flex justify-content-center align-items-center" style="min-height: 400px;">
+                <div class="text-center">
+                    <i class="fa fa-spinner fa-spin fa-3x text-primary mb-3"/>
+                    <p class="text-muted">載入中...</p>
+                </div>
+            </div>
+
+            <!-- 主要內容 -->
+            <div t-else="">
+                <!-- 頂部標題和按鈕 -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">
+                        <i class="fa fa-line-chart me-2"/>
+                        銷售數據儀表板
+                    </h2>
+                    <button class="btn btn-primary" t-on-click="() => this.refreshData()">
+                        <i class="fa fa-refresh me-1"/>
+                        刷新數據
+                    </button>
+                </div>
+
+                <!-- 統計卡片區域 -->
+                <div class="row mb-4">
+                    <!-- 總訂單數 -->
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                            <i class="fa fa-shopping-cart fa-2x text-primary"/>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <p class="text-muted mb-1">總訂單數</p>
+                                        <h3 class="mb-0 fw-bold">
+                                            <t t-esc="state.stats.total_orders"/>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 總銷售金額 -->
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-success bg-opacity-10 rounded-circle p-3">
+                                            <i class="fa fa-dollar fa-2x text-success"/>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <p class="text-muted mb-1">總銷售金額</p>
+                                        <h3 class="mb-0 fw-bold">
+                                            <t t-esc="formatCurrency(state.stats.total_amount)"/>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 待確認報價單 -->
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+                                            <i class="fa fa-clock-o fa-2x text-warning"/>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <p class="text-muted mb-1">待確認報價單</p>
+                                        <h3 class="mb-0 fw-bold">
+                                            <t t-esc="state.stats.draft_orders"/>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 圖表區域 -->
+                <div class="row">
+                    <!-- 銷售訂單圖表 -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white border-0 py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">最近銷售訂單</h5>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button type="button" 
+                                                class="btn btn-outline-primary"
+                                                t-att-class="{'active': state.chartType === 'bar'}"
+                                                t-on-click="() => this.changeChartType('bar')">
+                                            <i class="fa fa-bar-chart me-1"/>
+                                            柱狀圖
+                                        </button>
+                                        <button type="button" 
+                                                class="btn btn-outline-primary"
+                                                t-att-class="{'active': state.chartType === 'line'}"
+                                                t-on-click="() => this.changeChartType('line')">
+                                            <i class="fa fa-line-chart me-1"/>
+                                            折線圖
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="salesChart"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 訂單狀態分布圖 -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white border-0 py-3">
+                                <h5 class="mb-0">訂單狀態分布</h5>
+                            </div>
+                            <div class="card-body">
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="stateChart"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 月度銷售趨勢圖 -->
+                    <div class="col-12 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 py-3">
+                                <h5 class="mb-0">月度銷售趨勢</h5>
+                            </div>
+                            <div class="card-body">
+                                <div style="position: relative; height: 350px;">
+                                    <canvas id="monthlyChart"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教學說明區域 -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm bg-light">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fa fa-info-circle me-2"/>
+                                    關於這個儀表板
+                                </h5>
+                                <p class="card-text mb-2">
+                                    這是一個使用 <strong>Odoo 19 OWL 框架</strong> 和 <strong>Chart.js</strong> 建立的教學範例。
+                                </p>
+                                <ul class="mb-0">
+                                    <li>使用 OWL 組件系統管理狀態和生命週期</li>
+                                    <li>透過 ORM 服務與後端 Python 模型通信</li>
+                                    <li>整合 Chart.js 顯示多種圖表類型（柱狀圖、折線圖、圓餅圖）</li>
+                                    <li>響應式設計，適配各種螢幕尺寸</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>
+
